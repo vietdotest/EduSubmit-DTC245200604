@@ -1,0 +1,45 @@
+@baseUrl = http://localhost:5080
+
+###
+GET {{baseUrl}}/products
+
+###
+# @name acceptedOrder
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+  "productId": 1,
+  "quantity": 2
+}
+
+###
+GET {{baseUrl}}/orders/{{acceptedOrder.response.body.$.id}}
+
+###
+# @name rejectedOrder
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+  "productId": 1,
+  "quantity": 99
+}
+
+###
+GET {{baseUrl}}/orders/{{rejectedOrder.response.body.$.id}}
+
+###
+GET {{baseUrl}}/products
+
+###
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+  "productId": 1,
+  "quantity": 0
+}
+
+###
+GET {{baseUrl}}/orders/2147483647
