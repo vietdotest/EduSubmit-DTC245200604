@@ -1,0 +1,31 @@
+syntax = "proto3";
+
+option csharp_namespace = "QuanLyTonKho.Grpc";
+package inventory;
+
+service Inventory {
+  rpc ListProducts (ListProductsRequest) returns (ListProductsReply);
+  rpc CheckStock (StockRequest) returns (StockReply);
+  rpc DeductStock (StockRequest) returns (StockReply);
+}
+
+message ListProductsRequest {}
+
+message ListProductsReply {
+  repeated Product products = 1;
+}
+
+message Product {
+  int32 product_id = 1;
+  string name = 2;
+  int32 quantity = 3;
+}
+
+message StockRequest {
+  int32 product_id = 1;
+  int32 quantity = 2;
+}
+
+message StockReply {
+  bool success = 1;
+}
