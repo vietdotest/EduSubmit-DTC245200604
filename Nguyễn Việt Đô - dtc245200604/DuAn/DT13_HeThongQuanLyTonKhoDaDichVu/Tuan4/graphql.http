@@ -1,0 +1,4 @@
+POST http://localhost:5080/graphql
+Content-Type: application/json
+
+{"query":"{ products { name quantity } }"}
